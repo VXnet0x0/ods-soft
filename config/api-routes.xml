@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+    ODS Chat - API Routes Documentation
+    Stworzone przez Karol Kopec 6 es sp11 Bialystok
+-->
+<apiRoutes>
+    <version>1.0.0</version>
+    <basePath>/api</basePath>
+    
+    <!-- Authentication Endpoints -->
+    <routes>
+        <route>
+            <method>POST</method>
+            <path>/auth/register</path>
+            <description>Rejestracja nowego użytkownika</description>
+            <params>
+                <param name="username" type="string" required="true">Nazwa użytkownika</param>
+                <param name="email" type="string" required="true">Adres email</param>
+                <param name="password" type="string" required="true">Hasło</param>
+            </params>
+            <response>
+                <field>message</field>
+                <field>user</field>
+            </response>
+        </route>
+        
+        <route>
+            <method>POST</method>
+            <path>/auth/login</path>
+            <description>Logowanie użytkownika</description>
+            <params>
+                <param name="username" type="string" required="true">Nazwa użytkownika</param>
+                <param name="password" type="string" required="true">Hasło</param>
+            </params>
+            <response>
+                <field>message</field>
+                <field>token</field>
+                <field>user</field>
+            </response>
+        </route>
+        
+        <route>
+            <method>GET</method>
+            <path>/auth/me</path>
+            <description>Pobierz dane zalogowanego użytkownika</description>
+            <auth required="true">Bearer Token</auth>
+            <response>
+                <field>user</field>
+            </response>
+        </route>
+        
+        <route>
+            <method>POST</method>
+            <path>/auth/logout</path>
+            <description>Wyloguj użytkownika</description>
+            <auth required="true">Bearer Token</auth>
+            <response>
+                <field>message</field>
+            </response>
+        </route>
+        
+        <!-- Chat Endpoints -->
+        <route>
+            <method>GET</method>
+            <path>/chat/messages</path>
+            <description>Pobierz wiadomości czatu</description>
+            <auth required="true">Bearer Token</auth>
+            <queryParams>
+                <param name="limit" type="number" required="false">Limit wiadomości</param>
+                <param name="before" type="number" required="false">ID wiadomości przed którą pobieramy</param>
+            </queryParams>
+            <response>
+                <field>messages</field>
+                <field>total</field>
+            </response>
+        </route>
+        
+        <route>
+            <method>POST</method>
+            <path>/chat/messages</path>
+            <description>Wyślij wiadomość</description>
+            <auth required="true">Bearer Token</auth>
+            <params>
+                <param name="text" type="string" required="true">Treść wiadomości</param>
+            </params>
+            <response>
+                <field>message</field>
+                <field>data</field>
+            </response>
+        </route>
+        
+        <route>
+            <method>GET</method>
+            <path>/chat/online</path>
+            <description>Pobierz listę online użytkowników</description>
+            <auth required="true">Bearer Token</auth>
+            <response>
+                <field>users</field>
+                <field>count</field>
+            </response>
+        </route>
+    </routes>
+</apiRoutes>

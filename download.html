@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pobierz ODS Chat - Komunikacja nowej generacji</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: #ffffff;
+        }
+
+        .navbar {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .navbar-brand span {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .navbar-links a {
+            color: #a0a0a0;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .navbar-links a:hover {
+            color: #667eea;
+        }
+
+        .main-content {
+            padding-top: 100px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 60px 20px;
+            max-width: 800px;
+        }
+
+        .hero-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: #a0a0a0;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .download-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .app-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .app-icon-large {
+            font-size: 64px;
+            width: 90px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 20px;
+        }
+
+        .app-details h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .app-details .version {
+            color: #667eea;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .app-details .developer {
+            color: #a0a0a0;
+            font-size: 13px;
+        }
+
+        .download-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .download-btn {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 16px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        .download-btn .icon {
+            font-size: 32px;
+        }
+
+        .download-btn .text {
+            flex: 1;
+            text-align: left;
+        }
+
+        .download-btn .text small {
+            display: block;
+            font-size: 12px;
+            opacity: 0.8;
+            font-weight: 400;
+            margin-top: 4px;
+        }
+
+        .download-btn .size {
+            font-size: 13px;
+            opacity: 0.8;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+
+        .download-btn.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .download-btn.secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .features-section {
+            padding: 60px 20px;
+            max-width: 1000px;
+            width: 90%;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #a0a0a0;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .system-info {
+            margin-top: 30px;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 16px;
+        }
+
+        .system-info h3 {
+            font-size: 16px;
+            color: #a0a0a0;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .system-info ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .system-info li {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+        }
+
+        .system-info li:last-child {
+            border-bottom: none;
+        }
+
+        .system-info li span:last-child {
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .footer {
+            margin-top: 60px;
+            padding: 40px 20px;
+            text-align: center;
+            color: #a0a0a0;
+            font-size: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: #764ba2;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 32px;
+            }
+            
+            .hero-subtitle {
+                font-size: 16px;
+            }
+            
+            .navbar {
+                padding: 15px 20px;
+            }
+            
+            .navbar-links {
+                display: none;
+            }
+            
+            .download-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <span>💬</span>
+            <span>ODS Chat</span>
+        </div>
+        <div class="navbar-links">
+            <a href="/">Strona główna</a>
+            <a href="#funkcje">Funkcje</a>
+            <a href="#pobierz">Pobierz</a>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <section class="hero-section">
+            <div class="hero-icon">💬</div>
+            <h1 class="hero-title">ODS Chat</h1>
+            <p class="hero-subtitle">
+                Komunikacja nowej generacji! Twórz serwery, dodawaj znajomych, 
+                rozmawiaj wideo i audio - wszystko w jednej aplikacji.
+            </p>
+        </section>
+
+        <div class="download-card" id="pobierz">
+            <div class="app-info">
+                <div class="app-icon-large">💬</div>
+                <div class="app-details">
+                    <h2>ODS Chat Desktop</h2>
+                    <div class="version">Wersja 2.0.0</div>
+                    <div class="developer">Stworzone przez Karol Kopec | 6 es sp11 Bialystok</div>
+                </div>
+            </div>
+
+            <div class="download-options">
+                <a href="/csharp/ODSChat/bin/Debug/net10.0-windows/ODSChat.exe" class="download-btn" download>
+                    <span class="icon">🪟</span>
+                    <div class="text">
+                        Windows Installer (MSI)
+                        <small>.NET 10.0 | Instalator systemowy</small>
+                    </div>
+                    <span class="size">~158 KB</span>
+                </a>
+
+                <a href="/csharp/ODSChat/bin/Debug/net10.0-windows/ODSChat.exe" class="download-btn" download>
+                    <span class="icon">🪟</span>
+                    <div class="text">
+                        Windows 64-bit
+                        <small>.NET 10.0 | Wersja przenośna</small>
+                    </div>
+                    <span class="size">~158 KB</span>
+                </a>
+
+                <a href="/csharp/ODSChat/bin/Debug/net10.0-windows/ODSChat.exe" class="download-btn secondary" download>
+                    <span class="icon">🪟</span>
+                    <div class="text">
+                        Windows 32-bit
+                        <small>.NET 10.0 | Dla starszych systemów</small>
+                    </div>
+                    <span class="size">~158 KB</span>
+                </a>
+            </div>
+
+            <div class="system-info">
+                <h3>📋 Informacje o aplikacji</h3>
+                <ul>
+                    <li><span>Nazwa aplikacji</span><span>ODS Chat</span></li>
+                    <li><span>Wersja</span><span>2.0.0</span></li>
+                    <li><span>Platforma</span><span>Windows</span></li>
+                    <li><span>Framework</span><span>.NET 10.0</span></li>
+                    <li><span>Wymagania systemowe</span><span>Windows 7+</span></li>
+                    <li><span>Rozmiar pliku</span><span>~158 KB</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <section class="features-section" id="funkcje">
+            <h2 class="section-title">✨ Główne funkcje</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>System znajomych</h3>
+                    <p>Dodawaj znajomych, zarządzaj listą kontaktów i komunikuj się prywatnie jak w Discordzie.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🖥️</div>
+                    <h3>Serwery komunikacyjne</h3>
+                    <p>Twórz własne serwery, kanały tekstowe i głosowe. Zapraszaj znajomych i buduj społeczność.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📨</div>
+                    <h3>Zaproszenia</h3>
+                    <p>Wysyłaj zaproszenia do serwerów. Odbiorcy muszą zaakceptować zaproszenie aby dołączyć.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📹</div>
+                    <h3>Rozmowy wideo</h3>
+                    <p>Rozmawiaj twarzą w twarz z innymi użytkownikami dzięki wbudowanej komunikacji wideo.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📞</div>
+                    <h3>Voice Chat</h3>
+                    <p>Telefon internetowy - rozmawiaj głosowo z innymi użytkownikami w czasie rzeczywistym.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💾</div>
+                    <h3>Aktualizacje</h3>
+                    <p>Automatyczne aktualizacje aplikacji. Zawsze masz najnowszą wersję.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="footer">
+            <p>ODS Chat &copy; 2024 | Stworzone przez Karol Kopec 6 es sp11 Bialystok</p>
+            <a href="/" class="back-link">← Wróć do strony głównej i zaloguj się</a>
+        </div>
+    </div>
+</body>
+</html>

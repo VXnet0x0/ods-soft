@@ -1,0 +1,13 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+*.exe
+*.dll
+*.pdb
+bin/
+obj/
+.vs/
+*.user
+*.userosscache
+*.sln.docstates

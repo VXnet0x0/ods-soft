@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ODS Chat - Karol Kopec 6 es sp11 Bialystok</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/advanced.css">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <!-- Login Panel -->
+        <div id="loginPanel" class="panel login-panel">
+            <div class="logo">
+                <div class="logo-icon">💬</div>
+                <h1>ODS Chat</h1>
+                <p>Lepsze od Discord! Stworzone przez Karol Kopec 6 es sp11 Bialystok</p>
+            </div>
+            <form id="loginForm" class="form">
+                <div class="form-group">
+                    <label for="username">Nazwa użytkownika:</label>
+                    <input type="text" id="username" name="username" required placeholder="Wprowadź nazwę użytkownika">
+                </div>
+                <div class="form-group">
+                    <label for="password">Hasło:</label>
+                    <input type="password" id="password" name="password" required placeholder="Wprowadź hasło">
+                </div>
+                <div class="form-group">
+                    <label for="apiUrl">Adres API:</label>
+                    <input type="text" id="apiUrl" name="apiUrl" value="http://localhost:3000/api" placeholder="Adres serwera API">
+                </div>
+                <button type="submit" class="btn btn-primary btn-large">Zaloguj się</button>
+                <button type="button" class="btn btn-secondary" onclick="showRegister()">Zarejestruj się</button>
+                <div class="admin-hint">
+                    <small>Admin: admin / hasło: 94730005</small>
+                </div>
+            </form>
+            <div id="loginError" class="error-message"></div>
+            <div class="external-api">
+                <p>Możesz też użyć zewnętrznego API:</p>
+                <button class="btn btn-external" onclick="loginWithExternalAPI()">
+                    🔐 Zaloguj przez External API
+                </button>
+            </div>
+        </div>
+
+        <!-- Register Panel -->
+        <div id="registerPanel" class="panel hidden">
+            <div class="logo">
+                <div class="logo-icon">📝</div>
+                <h1>ODS Chat - Rejestracja</h1>
+                <p>Stworzone przez Karol Kopec 6 es sp11 Bialystok</p>
+            </div>
+            <form id="registerForm" class="form">
+                <div class="form-group">
+                    <label for="regUsername">Nazwa użytkownika:</label>
+                    <input type="text" id="regUsername" name="username" required placeholder="Wprowadź nazwę użytkownika">
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email:</label>
+                    <input type="email" id="regEmail" name="email" required placeholder="Wprowadź adres email">
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Hasło:</label>
+                    <input type="password" id="regPassword" name="password" required placeholder="Wprowadź hasło">
+                </div>
+                <div class="form-group">
+                    <label for="regConfirmPassword">Potwierdź hasło:</label>
+                    <input type="password" id="regConfirmPassword" name="confirmPassword" required placeholder="Potwierdź hasło">
+                </div>
+                <button type="submit" class="btn btn-primary btn-large">Zarejestruj się</button>
+                <button type="button" class="btn btn-secondary" onclick="showLogin()">Wróć do logowania</button>
+            </form>
+            <div id="registerError" class="error-message"></div>
+        </div>
+
+        <!-- Main Chat Application -->
+        <div id="chatApp" class="chat-app hidden">
+            <!-- Server Sidebar -->
+            <div class="server-sidebar">
+                <div class="server-list" id="serverList">
+                    <button class="server-icon home" onclick="showHome()" title="Strona główna">🏠</button>
+                    <button class="server-icon add" onclick="showCreateServer()" title="Utwórz serwer">➕</button>
+                </div>
+            </div>
+
+            <!-- Channel Sidebar -->
+            <div class="channel-sidebar">
+                <div class="server-header" id="serverHeader">
+                    <h3>Wybierz serwer</h3>
+                    <button class="invite-btn" onclick="generateServerInvite()" title="Zaproś użytkownika">📨</button>
+                </div>
+                <div class="channel-list" id="channelList">
+                    <!-- Channels will be added here -->
+                </div>
+                <div class="voice-channels" id="voiceChannels">
+                    <h4>🔊 Kanały głosowe</h4>
+                    <div id="voiceChannelList">
+                        <!-- Voice channels will be added here -->
+                    </div>
+                </div>
+                <div class="user-panel">
+                    <div class="user-avatar" id="userAvatar">👤</div>
+                    <div class="user-details">
+                        <span class="username" id="loggedUser">Użytkownik</span>
+                        <span class="status">Online</span>
+                    </div>
+                    <button class="settings-btn" onclick="showSettings()" title="Ustawienia">⚙️</button>
+                </div>
+            </div>
+
+            <!-- Main Chat Area -->
+            <div class="main-chat">
+                <div class="chat-header-bar">
+                    <div class="channel-info">
+                        <span class="channel-icon">#</span>
+                        <span class="channel-name" id="currentChannel">general</span>
+                    </div>
+                    <div class="chat-actions">
+                        <button class="action-btn" onclick="showVideoCall()" title="Rozmowa wideo">📹</button>
+                        <button class="action-btn" onclick="showAudioCall()" title="Rozmowa audio">📞</button>
+                        <button class="action-btn" onclick="showMembers()" title="Członkowie">👥</button>
+                    </div>
+                </div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message system">
+                        <p>Witaj w ODS Chat! Wybierz serwer i kanał aby rozmawiać.</p>
+                        <span class="timestamp">System</span>
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <div class="input-buttons">
+                        <button class="input-btn" title="Dodaj plik">📎</button>
+                        <button class="input-btn" title="Dodaj emoji">😊</button>
+                    </div>
+                    <input type="text" id="messageInput" placeholder="Napisz wiadomość na #general..." onkeypress="handleEnter(event)">
+                    <button class="btn btn-primary" onclick="sendMessage()">Wyślij</button>
+                </div>
+            </div>
+
+            <!-- Members Sidebar -->
+            <div class="members-sidebar hidden" id="membersSidebar">
+                <h3>Członkowie - <span id="membersCount">0</span></h3>
+                <div class="members-list" id="membersList">
+                    <!-- Members will be added here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Video Call Modal -->
+        <div id="videoCallModal" class="modal hidden">
+            <div class="modal-content video-modal">
+                <span class="close" onclick="closeVideoCall()">&times;</span>
+                <h2>📹 Rozmowa wideo</h2>
+                <div class="video-container">
+                    <div class="video-main" id="remoteVideoContainer">
+                        <video id="remoteVideo" autoplay playsinline></video>
+                        <div class="video-placeholder" id="videoPlaceholder">
+                            <span>Oczekiwanie na połączenie...</span>
+                        </div>
+                    </div>
+                    <div class="video-self">
+                        <video id="localVideo" autoplay playsinline muted></video>
+                    </div>
+                </div>
+                <div class="call-controls">
+                    <button class="call-btn" onclick="toggleMute()" id="muteBtn">🔊</button>
+                    <button class="call-btn" onclick="toggleVideo()" id="videoBtn">📹</button>
+                    <button class="call-btn" onclick="shareScreen()">🖥️</button>
+                    <button class="call-btn end-call" onclick="endCall()">📞</button>
+                </div>
+                <div class="call-users">
+                    <h4>Użytkownicy w rozmowie:</h4>
+                    <div id="callUsersList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create Server Modal -->
+        <div id="createServerModal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close" onclick="closeCreateServer()">&times;</span>
+                <h2>🖥️ Utwórz serwer</h2>
+                <form id="createServerForm" class="form">
+                    <div class="form-group">
+                        <label for="serverName">Nazwa serwera:</label>
+                        <input type="text" id="serverName" required placeholder="Nazwa twojego serwera">
+                    </div>
+                    <div class="form-group">
+                        <label for="serverDescription">Opis:</label>
+                        <input type="text" id="serverDescription" placeholder="Opis serwera (opcjonalne)">
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="isPrivate"> Serwer prywatny
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-large">Utwórz serwer</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div id="settingsModal" class="modal hidden">
+            <div class="modal-content settings-modal">
+                <span class="close" onclick="closeSettings()">&times;</span>
+                <h2>⚙️ Ustawienia</h2>
+                
+                <div class="settings-tabs">
+                    <button class="tab-btn active" onclick="showSettingsTab('profile')">Profil</button>
+                    <button class="tab-btn" onclick="showSettingsTab('appearance')">Wygląd</button>
+                    <button class="tab-btn" onclick="showSettingsTab('notifications')">Powiadomienia</button>
+                    <button class="tab-btn" onclick="showSettingsTab('friends')">Znajomi</button>
+                    <button class="tab-btn" onclick="showSettingsTab('admin')" id="adminTab" style="display:none;">Admin</button>
+                </div>
+
+                <div class="settings-content">
+                    <!-- Profile Tab -->
+                    <div id="settingsProfile" class="settings-tab active">
+                        <div class="form-group">
+                            <label>Avatar:</label>
+                            <div class="avatar-preview" id="avatarPreview">👤</div>
+                            <input type="file" id="avatarInput" accept="image/*">
+                        </div>
+                        <div class="form-group">
+                            <label>Status:</label>
+                            <select id="statusSelect">
+                                <option value="online">Online</option>
+                                <option value="idle">Zaraz wracam</option>
+                                <option value="dnd">Nie przeszkadzać</option>
+                                <option value="invisible">Niewidoczny</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Appearance Tab -->
+                    <div id="settingsAppearance" class="settings-tab">
+                        <div class="form-group">
+                            <label>Motyw:</label>
+                            <select id="themeSelect" onchange="changeTheme(this.value)">
+                                <option value="dark">Dark</option>
+                                <option value="light">Light</option>
+                                <option value="colorful">Colorful</option>
+                                <option value="discord">Discord</option>
+                                <option value="monokai">Monokai</option>
+                                <option value="custom">Własny</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Rozmiar czcionki:</label>
+                            <input type="range" id="fontSize" min="12" max="24" value="14" onchange="changeFontSize(this.value)">
+                        </div>
+                    </div>
+
+                    <!-- Notifications Tab -->
+                    <div id="settingsNotifications" class="settings-tab">
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="notifMessages" checked> Powiadomienia o wiadomościach
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="notifSounds" checked> Dźwięki powiadomień
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="notifDesktop" checked> Powiadomienia na pulpicie
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Friends Tab -->
+                    <div id="settingsFriends" class="settings-tab">
+                        <div class="friends-section">
+                            <h3>Dodaj znajomego</h3>
+                            <div class="form-group" style="display: flex; gap: 10px;">
+                                <input type="text" id="addFriendInput" placeholder="Nazwa użytkownika" style="flex: 1;">
+                                <button class="btn btn-primary" onclick="addFriend()" style="width: auto;">Dodaj</button>
+                            </div>
+                        </div>
+                        <div class="friends-section">
+                            <h3>Twoi znajomi</h3>
+                            <div id="friendsList" class="friends-list">
+                                <p class="empty-message">Brak znajomych</p>
+                            </div>
+                        </div>
+                        <div class="friends-section">
+                            <h3>Oczekujące zaproszenia</h3>
+                            <div id="pendingFriendsList" class="friends-list">
+                                <p class="empty-message">Brak oczekujących zaproszeń</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Admin Tab -->
+                    <div id="settingsAdmin" class="settings-tab">
+                        <h3>Panel Administratora</h3>
+                        <div class="admin-actions">
+                            <button class="btn btn-admin" onclick="showUserManagement()">👥 Zarządzanie użytkownikami</button>
+                            <button class="btn btn-admin" onclick="showServerManagement()">🖥️ Zarządzanie serwerami</button>
+                            <button class="btn btn-admin" onclick="checkForUpdates()">🔄 Sprawdź aktualizacje</button>
+                            <button class="btn btn-admin" onclick="showCacheManagement()">💾 Zarządzanie cache</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="saveSettings()">Zapisz ustawienia</button>
+            </div>
+        </div>
+
+        <!-- Server Invitation Modal -->
+        <div id="invitationModal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close" onclick="closeInvitationModal()">&times;</span>
+                <h2>📨 Zaproszenie do serwera</h2>
+                <div id="invitationContent">
+                    <p class="invite-message">
+                        <span id="inviteFrom"></span> zaprasza Cię do serwera <strong id="inviteServerName"></strong>
+                    </p>
+                    <div class="invite-actions">
+                        <button class="btn btn-primary" onclick="acceptInvitation()">Akceptuj</button>
+                        <button class="btn btn-secondary" onclick="declineInvitation()">Anuluj</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Direct Message Modal -->
+        <div id="dmModal" class="modal hidden">
+            <div class="modal-content dm-modal">
+                <span class="close" onclick="closeDmModal()">&times;</span>
+                <h2>💬 Wiadomość prywatna</h2>
+                <div class="dm-header">
+                    <span class="dm-user" id="dmUsername">Użytkownik</span>
+                    <button class="call-btn" onclick="startDMCall('video')" title="Rozmowa wideo">📹</button>
+                    <button class="call-btn" onclick="startDMCall('audio')" title="Rozmowa głosowa">📞</button>
+                </div>
+                <div class="dm-messages" id="dmMessages">
+                    <!-- Messages will appear here -->
+                </div>
+                <div class="dm-input">
+                    <input type="text" id="dmInput" placeholder="Napisz wiadomość..." onkeypress="handleDmEnter(event)">
+                    <button class="btn btn-primary" onclick="sendDmMessage()">Wyślij</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Voice Call Modal -->
+        <div id="voiceCallModal" class="modal hidden">
+            <div class="modal-content voice-modal">
+                <span class="close" onclick="closeVoiceCall()">&times;</span>
+                <h2>📞 Rozmowa głosowa</h2>
+                <div class="voice-call-info">
+                    <div class="call-status" id="voiceCallStatus">Łączenie...</div>
+                    <div class="call-participants" id="voiceParticipants"></div>
+                </div>
+                <div class="call-controls">
+                    <button class="call-btn" onclick="toggleVoiceMute()" id="voiceMuteBtn">🔊</button>
+                    <button class="call-btn end-call" onclick="endVoiceCall()">📞</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Download App Modal -->
+        <div id="downloadModal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close" onclick="closeDownloadModal()">&times;</span>
+                <h2>💻 Pobierz aplikację desktopową</h2>
+                <p>Pobierz ODS Chat na swój komputer - Windows 32/64 bit</p>
+                <div class="download-links">
+                    <a href="/download/ods-chat-win64.exe" class="download-btn">
+                        <span class="os-icon">🪟</span>
+                        Windows 64-bit
+                    </a>
+                    <a href="/download/ods-chat-win32.exe" class="download-btn">
+                        <span class="os-icon">🪟</span>
+                        Windows 32-bit
+                    </a>
+                </div>
+                <div class="app-features">
+                    <h4>Funkcje aplikacji:</h4>
+                    <ul>
+                        <li>✅ Wideo i audio rozmowy</li>
+                        <li>✅ Tworzenie serwerów</li>
+                        <li>✅ Wtyczki DLL</li>
+                        <li>✅ Automatyczne aktualizacje</li>
+                        <li>✅ Powiadomienia na pulpicie</li>
+                    </ul>
+                </div>
+                <p class="credits">Stworzone przez Karol Kopec 6 es sp11 Bialystok</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/SystemFile.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/webrtc.js"></script>
+    <script src="js/fonts.js"></script>
+    <script src="chat/chat.dll.js"></script>
+    <script src="chat/update/update.js"></script>
+    <script src="js/electron-api.js"></script>
+    <script src="js/advanced.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+    ODS Chat - Application Configuration 
+    Stworzone przez Karol Kopec 6 es sp11 Bialystok
+-->
+<application>
+    <name>ODS Chat</name>
+    <version>1.0.0</version>
+    <description>Czatowa aplikacja desktopowa</description>
+    <author>
+        <name>Karol Kopec</name>
+        <school>6 es sp11 Bialystok</school>
+    </author>
+    
+    <api>
+        <baseUrl>http://localhost:3000/api</baseUrl>
+        <timeout>30000</timeout>
+        <retryAttempts>3</retryAttempts>
+    </api>
+    
+    <ui>
+        <theme>light</theme>
+        <language>pl</language>
+        <notificationsEnabled>true</notificationsEnabled>
+    </ui>
+    
+    <chat>
+        <maxMessageLength>1000</maxMessageLength>
+        <maxMessagesInMemory>1000</maxMessagesInMemory>
+        <pollInterval>3000</pollInterval>
+    </chat>
+    
+    <platforms>
+        <windows>
+            <bit32>supported</bit32>
+            <bit64>supported</bit64>
+        </windows>
+    </platforms>
+</application>

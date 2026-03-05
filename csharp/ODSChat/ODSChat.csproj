@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>ODSChat</RootNamespace>
+    <AssemblyName>ODSChat</AssemblyName>
+    <Version>1.0.0</Version>
+    <Company>Karol Kopec 6 es sp11 Bialystok</Company>
+    <Product>ODS Chat</Product>
+    <Description>Advanced Chat Application - Better than Discord</Description>
+    <Copyright>Copyright © 2024 Karol Kopec 6 es sp11 Bialystok</Copyright>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+</Project>
